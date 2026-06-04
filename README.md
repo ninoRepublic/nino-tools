@@ -1,12 +1,28 @@
-# Nino Tools 项目文档
+# nino Tools 项目文档
 
 ## 1. 项目概述
 
-Nino Tools 是一个跨平台系统工具箱，面向 macOS、Windows、Linux 用户。用户可以通过全局快捷键快速唤起工具窗口，在一个轻量、响应迅速的界面里完成开发和日常系统相关操作，例如获取本机 IP、Base64 加解码、MD5 计算、JWT 解析、CSS/JS 压缩、JS 混淆、截图、屏幕取色等。
+nino Tools 是一个跨平台系统工具箱，面向 macOS、Windows、Linux 用户。用户可以通过全局快捷键快速唤起工具窗口，在一个轻量、响应迅速的界面里完成开发和日常系统相关操作，例如获取本机 IP、Base64 加解码、MD5 计算、JWT 解析、CSS/JS 压缩、JS 混淆、截图、屏幕取色等。
 
 项目目标是做成类似 Raycast、uTools、PowerToys Run 的快速工具体验，但更聚焦开发者常用的小工具和系统级便捷能力。
 
-## 2. 核心目标
+## 2. 当前版本
+
+当前仓库已初始化 Tauri v2 + Rust + React + TypeScript 项目骨架，并完成 MVP 工具箱界面。
+
+已实现：
+
+- 工具搜索与切换。
+- 本机 IP 读取的 Tauri command。
+- Base64 编码/解码。
+- MD5、SHA-1、SHA-256、SHA-512 计算。
+- JWT Token 解析。
+- JSON 格式化/压缩。
+- 截图/取色模块入口。
+
+项目使用说明见：[docs/USER_GUIDE.md](docs/USER_GUIDE.md)。
+
+## 3. 核心目标
 
 - 跨平台：支持 macOS、Windows、Linux。
 - 快速启动：支持全局快捷键唤起，默认建议为 `Alt/Option + Space` 或 `Ctrl/Cmd + Shift + Space`。
@@ -15,9 +31,9 @@ Nino Tools 是一个跨平台系统工具箱，面向 macOS、Windows、Linux �
 - 本地优先：所有数据处理默认在本机完成，不上传用户输入。
 - 易用高效：支持搜索工具、键盘操作、历史记录、收藏常用工具。
 
-## 3. 功能范围
+## 4. 功能范围
 
-### 3.1 快速启动与基础壳层
+### 4.1 快速启动与基础壳层
 
 - 全局快捷键唤起/隐藏主窗口。
 - 系统托盘菜单：显示、隐藏、退出、偏好设置。
@@ -25,7 +41,7 @@ Nino Tools 是一个跨平台系统工具箱，面向 macOS、Windows、Linux �
 - 启动项设置：允许用户选择是否开机自启。
 - 偏好设置：快捷键、主题、语言、窗口位置、历史记录开关。
 
-### 3.2 网络工具
+### 4.2 网络工具
 
 - 获取本机 IP：
   - 展示内网 IPv4、IPv6。
@@ -35,7 +51,7 @@ Nino Tools 是一个跨平台系统工具箱，面向 macOS、Windows、Linux �
   - 检查本机端口是否被占用。
   - 展示占用进程信息，按平台适配实现。
 
-### 3.3 编码与哈希工具
+### 4.3 编码与哈希工具
 
 - Base64 编码/解码。
 - URL 编码/解码。
@@ -44,7 +60,7 @@ Nino Tools 是一个跨平台系统工具箱，面向 macOS、Windows、Linux �
 - SHA-1、SHA-256、SHA-512 计算。
 - UUID 生成。
 
-### 3.4 Token 与安全辅助工具
+### 4.4 Token 与安全辅助工具
 
 - JWT Token 解析：
   - 解析 Header、Payload、Signature。
@@ -54,7 +70,7 @@ Nino Tools 是一个跨平台系统工具箱，面向 macOS、Windows、Linux �
 - 随机密码生成：
   - 支持长度、大小写、数字、特殊字符配置。
 
-### 3.5 前端开发工具
+### 4.5 前端开发工具
 
 - CSS 压缩。
 - JS 压缩。
@@ -65,7 +81,7 @@ Nino Tools 是一个跨平台系统工具箱，面向 macOS、Windows、Linux �
 - 正则表达式测试。
 - 时间戳转换。
 
-### 3.6 图像与屏幕工具
+### 4.6 图像与屏幕工具
 
 - 截图：
   - 全屏截图。
@@ -80,7 +96,7 @@ Nino Tools 是一个跨平台系统工具箱，面向 macOS、Windows、Linux �
   - 查看尺寸、格式、文件大小。
   - 可扩展支持图片压缩、格式转换。
 
-## 4. 技术栈
+## 5. 技术栈
 
 本项目确定使用 Tauri v2 作为桌面应用框架，Rust 负责系统能力和高性能本地逻辑，React + TypeScript 负责界面。
 
@@ -110,7 +126,7 @@ Nino Tools 是一个跨平台系统工具箱，面向 macOS、Windows、Linux �
 - Linux 下 Wayland、X11 的屏幕采集权限和实现方式不同，需要单独测试。
 - macOS 截图和取色需要处理系统隐私权限，例如屏幕录制权限。
 
-## 5. 技术选型结论
+## 6. 技术选型结论
 
 确定采用：
 
@@ -120,7 +136,7 @@ Tauri v2 + Rust + React + TypeScript + Vite + Tailwind CSS + Radix UI/shadcn/ui
 
 原因是该项目既需要漂亮高效的工具界面，也需要稳定处理系统级能力。Tauri + Rust 更适合做成长期维护、轻量常驻、跨平台发布的系统工具。
 
-## 6. 架构设计
+## 7. 架构设计
 
 ```text
 ┌──────────────────────────────────────────┐
@@ -150,7 +166,7 @@ Tauri v2 + Rust + React + TypeScript + Vite + Tailwind CSS + Radix UI/shadcn/ui
 └──────────────────────────────────────────┘
 ```
 
-## 7. 前端模块规划
+## 8. 前端模块规划
 
 ```text
 src/
@@ -193,7 +209,7 @@ export interface ToolDefinition {
 }
 ```
 
-## 8. Rust 模块规划
+## 9. Rust 模块规划
 
 ```text
 src-tauri/src/
@@ -225,7 +241,7 @@ Rust 层负责：
 - 剪贴板读写。
 - 配置文件读写。
 
-## 9. 数据与隐私
+## 10. 数据与隐私
 
 - 默认本地处理所有输入内容。
 - JWT、密码、Token 等敏感输入不写入历史记录，除非用户显式开启。
@@ -234,7 +250,7 @@ Rust 层负责：
 - 不默认收集遥测数据。
 - 如后续需要崩溃日志或匿名统计，应提供明确开关。
 
-## 10. 跨平台重点风险
+## 11. 跨平台重点风险
 
 ### macOS
 
@@ -255,7 +271,7 @@ Rust 层负责：
 - 不同桌面环境的托盘行为可能不一致。
 - AppImage、deb、rpm 等包格式需要按目标用户选择。
 
-## 11. MVP 版本建议
+## 12. MVP 版本建议
 
 第一版不要一次做完全部高级能力，建议先完成可验证核心体验：
 
@@ -284,7 +300,7 @@ Rust 层负责：
 4. 工作流自动化。
 5. 多语言。
 
-## 12. 推荐依赖
+## 13. 推荐依赖
 
 前端：
 
@@ -321,7 +337,7 @@ Rust：
 
 具体截图和取色实现可以先调研 Tauri 社区插件；如果插件稳定性不能满足要求，再为 macOS、Windows、Linux 分别实现平台适配。
 
-## 13. UI 设计建议
+## 14. UI 设计建议
 
 - 主窗口采用命令面板 + 工具详情的组合布局。
 - 左侧展示工具分类和收藏，顶部提供搜索框。
@@ -334,7 +350,7 @@ Rust：
   - 复制结果。
   - 清空输入。
 
-## 14. 测试策略
+## 15. 测试策略
 
 - 单元测试：
   - Base64、Hash、JWT、JSON、压缩等纯函数工具。
@@ -351,7 +367,7 @@ Rust：
   - Windows 10/11。
   - Ubuntu GNOME X11/Wayland。
 
-## 15. 发布与分发
+## 16. 发布与分发
 
 - 使用 GitHub Actions 构建 macOS、Windows、Linux 安装包。
 - macOS：生成 `.dmg`，正式发布时做代码签名和公证。
@@ -362,7 +378,7 @@ Rust：
   - 官网下载页。
   - 后续可考虑 Homebrew、Winget、Scoop、AUR。
 
-## 16. 开发里程碑
+## 17. 开发里程碑
 
 ### Milestone 1：项目骨架
 
@@ -401,7 +417,7 @@ Rust：
 - 多平台打包。
 - 签名与发布。
 
-## 17. 官方资料参考
+## 18. 官方资料参考
 
 - Tauri 官方文档：https://tauri.app/
 - Tauri Global Shortcut 插件：https://tauri.app/plugin/global-shortcut/
